@@ -21,12 +21,12 @@ export default function Dashboard() {
       {/* What next + overall progress */}
       <section className="grid md:grid-cols-[1.3fr_1fr] gap-4">
         {next ? (
-          <Link to={`/lesson/${next.id}`} className="group rounded-2xl bg-ink text-white p-6 flex flex-col gap-4 hover:bg-ink/90">
-            <p className="text-white/70">{fresh ? 'Start here' : 'Up next for you'}</p>
+          <Link to={`/lesson/${next.id}`} className="group rounded-2xl bg-ink text-paper p-6 flex flex-col gap-4 hover:bg-ink/90">
+            <p className="text-paper/70">{fresh ? 'Start here' : 'Up next for you'}</p>
             <p className="text-2xl font-semibold">
               {SYSTEMS[next.from].name} → {SYSTEMS[next.to].name}
             </p>
-            <p className="text-white/70">
+            <p className="text-paper/70">
               {METHODS[next.method].name}. {lessonStatus(state.lessons[next.id]) === 'started' ? 'Pick up where you left off.' : 'About 10 minutes.'}
             </p>
             <span className="mt-auto inline-flex items-center gap-1.5 font-medium">
@@ -34,9 +34,9 @@ export default function Dashboard() {
             </span>
           </Link>
         ) : (
-          <div className="rounded-2xl bg-ink text-white p-6 flex flex-col gap-2">
+          <div className="rounded-2xl bg-ink text-paper p-6 flex flex-col gap-2">
             <p className="text-2xl font-semibold">Every lesson complete.</p>
-            <p className="text-white/70">Replay any practice round to beat your best score.</p>
+            <p className="text-paper/70">Replay any practice round to beat your best score.</p>
           </div>
         )}
 

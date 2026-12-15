@@ -1,7 +1,7 @@
 import { Link } from 'react-router-dom'
 
 const VARIANTS = {
-  primary: 'bg-ink text-white hover:bg-ink/85 disabled:bg-line disabled:text-muted',
+  primary: 'bg-ink text-paper hover:bg-ink/85 disabled:bg-line disabled:text-muted',
   ghost: 'bg-transparent text-ink border border-line hover:bg-card disabled:opacity-40',
   soft: 'bg-bin-soft text-bin hover:bg-bin/15',
 }

@@ -22,7 +22,33 @@
   --color-hex-soft: #efe8fb;
 }
 
+/* Dark palette: same token names, so every component switches with no extra classes. */
+html.dark {
+  color-scheme: dark;
+  --color-paper: #11151f;
+  --color-card: #1a2030;
+  --color-ink: #e8ecf4;
+  --color-muted: #9aa4b8;
+  --color-line: #2c3446;
+  --color-good: #4cc79a;
+  --color-good-soft: #15322a;
+  --color-warn: #f0a35e;
+  --color-warn-soft: #3a2816;
+  --color-bin: #7d9bff;
+  --color-bin-soft: #1d2a4d;
+  --color-dec: #4cc79a;
+  --color-dec-soft: #15322a;
+  --color-oct: #f2b84b;
+  --color-oct-soft: #3a2c12;
+  --color-hex: #b493ff;
+  --color-hex-soft: #2c2049;
+}
+
 html { background: var(--color-paper); color: var(--color-ink); }
+
+/* Theme switch: the new theme grows as a circle from the toggle (animated in ThemeToggle.jsx). */
+::view-transition-old(root), ::view-transition-new(root) { animation: none; mix-blend-mode: normal; }
+::view-transition-new(root) { z-index: 2; }
 body { font-family: var(--font-sans); -webkit-font-smoothing: antialiased; }
 :focus-visible { outline: 3px solid var(--color-bin); outline-offset: 2px; border-radius: 6px; }
 

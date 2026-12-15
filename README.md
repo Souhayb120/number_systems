@@ -1,6 +1,8 @@
-# number_systems
+# Radix
 
-**Base Camp** is an interactive web app that teaches beginners how to convert numbers between **binary, decimal, octal and hexadecimal**, one small step at a time.
+<img src="public/favicon.svg" width="56" alt="Radix logo" />
+
+**Radix** (the mathematical word for a number base) is an interactive web app that teaches beginners how to convert numbers between **binary, decimal, octal and hexadecimal**, one small step at a time.
 
 It is a guided teacher, not a calculator: every lesson explains the idea, walks through worked examples where you solve each step yourself, then gives you 10 practice exercises with feedback that explains your mistakes.
 
@@ -17,6 +19,7 @@ It is a guided teacher, not a calculator: every lesson explains the idea, walks 
 - **Feedback that teaches:** spots common mistakes such as remainders in the wrong order, positions counted from the wrong end, bits grouped from the left, missing padding zeros, and digits that aren't allowed in the base.
 - **Answer checking** accepts any letter case, spaces, leading zeros and prefixes like `0x`, `0b` and `#`.
 - **Progress and rewards:** points, 9 badges, a daily streak, and lesson completion at 7/10. Progress is saved in `localStorage`, so no backend is needed.
+- **Dark mode:** a switch in the header. The new theme spreads out as a circle from the switch, using the View Transitions API. It follows your system setting until you choose, and remembers your choice.
 - **Responsive:** works on desktop, tablet and mobile.
 
 ## Screenshots
