@@ -26,7 +26,7 @@ export default function Dashboard() {
 
         <div className="rounded-2xl bg-card border border-line p-6 flex flex-col gap-4">
           <div className="flex items-baseline justify-between">
-            <p className="font-semibold">Your progress</p>
+            <p className="font-medium">Your progress</p>
             <p className="text-muted text-sm">
               {doneCount} of {LESSONS.length} lessons
             </p>
@@ -41,8 +41,9 @@ export default function Dashboard() {
       </section>
 
       {/* Lessons, grouped by the system you start from */}
-      <section className="flex flex-col gap-8">
-        <h2 className="text-2xl font-semibold">Lessons</h2>
+      <section className="flex flex-col gap-4">
+        <h2 className="text-2xl font-medium">Lessons</h2>
+        <div className="flex flex-col gap-8">
         <div className="grid sm:grid-cols-2 gap-3">
           <ExtraCard
             to="/basics"
@@ -79,24 +80,25 @@ export default function Dashboard() {
             </div>
           </div>
         ))}
+        </div>
       </section>
 
       {/* Badges */}
       <section className="flex flex-col gap-4">
         <div className="flex items-baseline justify-between">
-          <h2 className="text-2xl font-semibold">Badges</h2>
+          <h2 className="text-2xl font-medium">Badges</h2>
           <p className="text-muted text-sm">
             {state.badges.length} of {BADGES.length} earned
           </p>
         </div>
-        <ul className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-5 gap-3">
+        <ul className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 gap-3">
           {BADGES.map((b) => {
             const got = state.badges.includes(b.id)
             const Icon = b.icon
             return (
               <li key={b.id} className={`rounded-2xl border p-4 flex flex-col gap-2 ${got ? 'bg-card border-oct/40' : 'border-dashed border-line'}`}>
                 <span className={`size-10 rounded-xl grid place-items-center ${got ? 'bg-oct-soft text-oct' : 'bg-line/50 text-muted'}`}>
-                  <Icon size={20} />
+                  <Icon size={18} />
                 </span>
                 <p className={`font-medium leading-snug ${got ? '' : 'text-muted'}`}>{b.name}</p>
                 <p className="text-sm text-muted leading-snug">{b.desc}</p>
@@ -117,7 +119,7 @@ function Hero({ fresh }) {
   return (
     <section className="grid lg:grid-cols-[1fr_1.1fr] gap-8 items-center">
       <div className="flex flex-col gap-4">
-        <h1 className="text-4xl sm:text-5xl font-semibold leading-[1.1] tracking-tight">{fresh ? 'One number, four ways to write it.' : 'Welcome back.'}</h1>
+        <h1 className="text-4xl sm:text-5xl font-medium leading-[1.1] tracking-tight">{fresh ? 'One number, four ways to write it.' : 'Welcome back.'}</h1>
         <p className="text-lg text-muted leading-relaxed max-w-md">
           Learn to convert between binary, decimal, octal and hexadecimal, one small step at a time. No maths background needed.
         </p>
@@ -146,7 +148,7 @@ function Hero({ fresh }) {
             </button>
           </div>
         </div>
-        <ul className="flex flex-col gap-2.5">
+        <ul className="flex flex-col gap-2">
           {[10, 2, 8, 16].map((b) => (
             <li key={b} className="flex items-center justify-between gap-3 min-h-11">
               <span className="text-sm text-muted w-24 shrink-0">{SYSTEMS[b].name}</span>
@@ -163,7 +165,7 @@ function Hero({ fresh }) {
 
 const Stat = ({ label, value }) => (
   <div className="rounded-xl bg-paper py-3">
-    <dd className="text-2xl font-semibold">{value}</dd>
+    <dd className="text-2xl font-medium tabular-nums">{value}</dd>
     <dt className="text-xs text-muted">{label}</dt>
   </div>
 )
@@ -188,7 +190,7 @@ function LessonCard({ lesson, p, isNext }) {
         <Tiles value={fromDecimal(13, lesson.to)} base={lesson.to} size="sm" />
       </div>
       <div>
-        <p className="font-semibold">
+        <p className="font-medium">
           {SYSTEMS[lesson.from].name} → {SYSTEMS[lesson.to].name}
         </p>
         <p className="text-sm text-muted">{METHODS[lesson.method].name}</p>
@@ -237,7 +239,7 @@ function UpNext({ state, next, fresh }) {
     return (
       <Link to="/basics" className={UP_NEXT}>
         <p className={SOFT}>Start here</p>
-        <p className="text-2xl font-semibold">How numbers work</p>
+        <p className="text-2xl font-medium">How numbers work</p>
         <p className={SOFT}>Lesson 0. What a base is, in 5 minutes.</p>
         <span className="mt-auto inline-flex items-center gap-1.5 font-medium">
           Start <ArrowRight size={18} className="transition-transform group-hover:translate-x-1" />
@@ -247,7 +249,7 @@ function UpNext({ state, next, fresh }) {
   if (!next)
     return (
       <Link to="/review" className={UP_NEXT}>
-        <p className="text-2xl font-semibold">Every lesson complete.</p>
+        <p className="text-2xl font-medium">Every lesson complete.</p>
         <p className={SOFT}>Keep it fresh with a mixed review round.</p>
         <span className="mt-auto inline-flex items-center gap-1.5 font-medium">
           Start a review <ArrowRight size={18} />
@@ -258,7 +260,7 @@ function UpNext({ state, next, fresh }) {
   return (
     <Link to={`/lesson/${next.id}`} className={UP_NEXT}>
       <p className={SOFT}>Up next for you</p>
-      <p className="text-2xl font-semibold">
+      <p className="text-2xl font-medium">
         {SYSTEMS[next.from].name} → {SYSTEMS[next.to].name}
       </p>
       <p className={SOFT}>
@@ -275,10 +277,10 @@ function ExtraCard({ to, icon: Icon, title, text, status, done, locked }) {
   return (
     <Link to={to} className="rounded-2xl bg-card border border-line p-4 flex gap-4 hover:border-ink/40">
       <span className={`size-11 shrink-0 rounded-xl grid place-items-center ${locked ? 'bg-line/60 text-muted' : 'bg-bin-soft text-bin'}`}>
-        {locked ? <Lock size={20} /> : <Icon size={22} />}
+        {locked ? <Lock size={18} /> : <Icon size={18} />}
       </span>
       <div className="flex flex-col gap-1">
-        <p className="font-semibold">{title}</p>
+        <p className="font-medium">{title}</p>
         <p className="text-sm text-muted leading-snug">{text}</p>
         <p className={`text-sm flex items-center gap-1 ${done ? 'text-good' : 'text-muted'}`}>
           {done && <CheckCircle2 size={15} />}

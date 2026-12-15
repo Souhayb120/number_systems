@@ -31,7 +31,7 @@ export default function Lesson() {
           <ArrowLeft size={16} /> All lessons
         </Link>
         <div className="flex flex-wrap items-center gap-3">
-          <h1 className="text-2xl sm:text-3xl font-semibold flex flex-wrap items-center gap-3">
+          <h1 className="text-2xl sm:text-3xl font-medium flex flex-wrap items-center gap-3">
             <span style={tone(lesson.from)} className="text-(--c)">
               {SYSTEMS[lesson.from].name}
             </span>
@@ -73,7 +73,7 @@ function SystemColumn({ base, role }) {
   return (
     <div className="flex flex-col gap-3" style={tone(base)}>
       <p className="text-muted">{role}</p>
-      <h2 className="text-2xl font-semibold">
+      <h2 className="text-2xl font-medium">
         <span className="text-(--c)">{s.name}</span> <span className="text-muted font-normal">(base {base})</span>
       </h2>
       <div className="flex flex-wrap gap-1.5" aria-label={`Digits: ${s.digits}`}>
@@ -98,7 +98,7 @@ export function Dots({ count, index, onPick }) {
     <div className="flex gap-1" role="group" aria-label="Cards">
       {Array.from({ length: count }, (_, k) => (
         <button key={k} onClick={() => onPick(k)} aria-label={`Card ${k + 1} of ${count}`} aria-current={k === index ? 'step' : undefined} className="p-1">
-          <span className={`block h-2 rounded-full transition-all ${k === index ? 'w-6 bg-ink' : 'w-2 bg-line hover:bg-muted'}`} />
+          <span className={`block h-2 rounded-full transition-colors ${k === index ? 'w-6 bg-ink' : 'w-2 bg-line hover:bg-muted'}`} />
         </button>
       ))}
     </div>
@@ -111,7 +111,7 @@ function CheckCard({ item, onCorrect }) {
   return (
     <div className="flex flex-col gap-5">
       <p className="text-muted">Quick check</p>
-      <h2 className="text-2xl font-semibold leading-snug max-w-2xl">{item.q}</h2>
+      <h2 className="text-2xl font-medium leading-snug max-w-2xl">{item.q}</h2>
       <div className="flex flex-wrap gap-2">
         {item.options.map((o, k) => (
           <button
@@ -161,7 +161,7 @@ function Learn({ lesson }) {
         <p className="text-muted">
           The method, idea {k + 1} of {METHODS[lesson.method].cards(from, to).length}
         </p>
-        <h2 className="text-2xl font-semibold">{c.title}</h2>
+        <h2 className="text-2xl font-medium">{c.title}</h2>
         <p className="text-lg leading-relaxed max-w-2xl">{c.text}</p>
         {c.visual === 'weights' && <WeightsStrip base={from} />}
         {c.visual === 'table' && <BitTable k={(from === 2 ? to : from) === 8 ? 3 : 4} base={from === 2 ? to : from} />}

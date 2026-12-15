@@ -17,7 +17,7 @@ export default function Review() {
         <ArrowLeft size={16} /> All lessons
       </Link>
       <div>
-        <h1 className="text-2xl sm:text-3xl font-semibold">Mixed review</h1>
+        <h1 className="text-2xl sm:text-3xl font-medium">Mixed review</h1>
         <p className="text-muted">10 exercises from the lessons you’ve completed, with more from the ones you found tricky. Choosing the method is part of the challenge.</p>
       </div>
       {done >= REVIEW_UNLOCK ? (

@@ -64,7 +64,7 @@ export default function Walkthrough({ ex, onFinish, finishLabel = 'Finish exampl
 
       <div className="rounded-2xl bg-card border border-line p-5 flex flex-col gap-3" aria-live="polite">
         <div className="flex items-baseline justify-between gap-3">
-          <h3 className="font-semibold text-lg">{step.title}</h3>
+          <h3 className="font-medium text-lg">{step.title}</h3>
           <span className="text-sm text-muted shrink-0">
             Step {i + 1} of {steps.length}
           </span>

@@ -19,7 +19,7 @@ export default function Basics() {
 
   const cards = [
     <div className="flex flex-col gap-5">
-      <h2 className="text-2xl font-semibold">Every digit has a place</h2>
+      <h2 className="text-2xl font-medium">Every digit has a place</h2>
       <p className="text-lg leading-relaxed max-w-2xl">
         In 352, the 3 doesn’t mean three. It means three <b>hundreds</b>. A digit’s value depends on where it sits.
       </p>
@@ -32,7 +32,7 @@ export default function Basics() {
           <div key={w} className="flex flex-col items-center gap-1.5">
             <span className="h-14 w-12 grid place-items-center rounded-xl text-3xl font-semibold bg-(--cs) text-(--c)">{d}</span>
             <span className="text-sm text-muted">× {w}</span>
-            <span className="text-sm font-semibold">{d * w}</span>
+            <span className="text-sm font-medium">{d * w}</span>
           </div>
         ))}
         <span className="pb-1 text-muted">300 + 50 + 2 = 352</span>
@@ -40,28 +40,28 @@ export default function Basics() {
       <p className="text-muted">Each place is worth 10 times the place on its right. That “10” is the base.</p>
     </div>,
     <div className="flex flex-col gap-5">
-      <h2 className="text-2xl font-semibold">Counting is a roll-over</h2>
+      <h2 className="text-2xl font-medium">Counting is a roll-over</h2>
       <p className="text-lg leading-relaxed max-w-2xl">
         Press +1 and watch the right-hand digit. When it passes 9 it rolls back to 0, and the next place goes up by one. Like a car’s odometer.
       </p>
       <Odometer base={10} start={7} />
     </div>,
     <div className="flex flex-col gap-5">
-      <h2 className="text-2xl font-semibold">Same rule, different number of digits</h2>
+      <h2 className="text-2xl font-medium">Same rule, different number of digits</h2>
       <p className="text-lg leading-relaxed max-w-2xl">
         Other bases follow exactly the same rule. They just roll over sooner (or later). Pick a base and count.
       </p>
       <Odometer pick start={6} />
     </div>,
     <div className="flex flex-col gap-5">
-      <h2 className="text-2xl font-semibold">So, what is a base?</h2>
+      <h2 className="text-2xl font-medium">So, what is a base?</h2>
       <p className="text-lg leading-relaxed max-w-2xl">
         The base is how many digits a system has. It’s also what each place is multiplied by as you move left.
       </p>
       <div className="grid sm:grid-cols-2 gap-3">
         {[2, 8, 10, 16].map((b) => (
           <div key={b} className="rounded-xl border border-line p-4 flex flex-col gap-1.5" style={tone(b)}>
-            <p className="font-semibold text-(--c)">
+            <p className="font-medium text-(--c)">
               {SYSTEMS[b].name} <span className="text-muted font-normal">(base {b})</span>
             </p>
             <p className="font-mono text-sm">Digits: {SYSTEMS[b].digits}</p>
@@ -90,7 +90,7 @@ export default function Basics() {
         <ArrowLeft size={16} /> All lessons
       </Link>
       <div>
-        <h1 className="text-2xl sm:text-3xl font-semibold">How numbers work</h1>
+        <h1 className="text-2xl sm:text-3xl font-medium">How numbers work</h1>
         <p className="text-muted">Lesson 0, about 5 minutes. Start here if “base” is a new word.</p>
       </div>
 
@@ -205,7 +205,7 @@ function QuickCheck({ onDone }) {
 
   return (
     <div className="flex flex-col gap-5">
-      <h2 className="text-2xl font-semibold">Quick check</h2>
+      <h2 className="text-2xl font-medium">Quick check</h2>
       {!done && (
         <form onSubmit={check} className="flex flex-col gap-3">
           <p className="text-lg">

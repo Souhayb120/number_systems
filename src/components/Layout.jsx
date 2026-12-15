@@ -22,20 +22,20 @@ export default function Layout() {
     <div className="min-h-screen">
       <header className="sticky top-0 z-10 bg-paper/90 backdrop-blur border-b border-line">
         <div className="mx-auto max-w-5xl px-4 h-16 flex items-center justify-between">
-          <Link to="/" className="flex items-center gap-2 font-semibold text-lg">
+          <Link to="/" className="flex items-center gap-2 font-medium text-lg">
             <Logo />
             Radix
           </Link>
           <div className="flex items-center gap-3 sm:gap-4 text-sm">
             <CheatSheet />
             <span className="flex items-center gap-1.5" title="Days in a row with a correct answer">
-              <Flame size={18} className={state.streak.count ? 'text-oct' : 'text-muted'} />
-              <span className="font-medium">{state.streak.count}</span>
+              <Flame size={16} className="text-muted" />
+              <span className="font-medium tabular-nums">{state.streak.count}</span>
               <span className="text-muted hidden sm:inline">day streak</span>
             </span>
             <span className="flex items-center gap-1.5">
-              <Star size={18} className="text-oct" />
-              <span className="font-medium">{state.points}</span>
+              <Star size={16} className="text-muted" />
+              <span className="font-medium tabular-nums">{state.points}</span>
               <span className="text-muted hidden sm:inline">points</span>
             </span>
             <ThemeToggle />
@@ -55,10 +55,10 @@ export default function Layout() {
             return (
               <>
                 <span className="anim-pop rounded-xl bg-paper/10 p-2.5">
-                  <Icon size={22} className="text-oct" />
+                  <Icon size={18} className="text-oct" />
                 </span>
                 <div className="flex-1">
-                  <p className="font-semibold">Badge earned: {b.name}</p>
+                  <p className="font-medium">Badge earned: {b.name}</p>
                   <p className="text-paper/70 text-sm">{b.desc}</p>
                   {toast.length > 1 && <p className="text-paper/70 text-sm mt-1">+{toast.length - 1} more on your dashboard</p>}
                 </div>

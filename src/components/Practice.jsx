@@ -115,7 +115,7 @@ function Round({ id, lesson, onRestart }) {
       {/* Progress */}
       <div className="rounded-2xl bg-card border border-line p-4 sm:p-5 flex flex-col gap-3">
         <div className="flex flex-wrap items-center justify-between gap-x-6 gap-y-2 text-sm">
-          <span className="font-semibold text-base">
+          <span className="font-medium text-base">
             Exercise {idx + 1}/{list.length}
           </span>
           <div className="flex gap-5 text-muted">
@@ -192,7 +192,7 @@ function Round({ id, lesson, onRestart }) {
 
         {fb && (
           <div aria-live="polite" className={`anim-rise rounded-xl p-4 leading-relaxed ${fb.kind === 'good' ? 'bg-good-soft' : 'bg-warn-soft'}`}>
-            <p className={`font-semibold ${fb.kind === 'good' ? 'text-good' : 'text-warn'}`}>{fb.kind === 'good' ? fb.text : 'Not yet. Here’s a clue:'}</p>
+            <p className={`font-medium ${fb.kind === 'good' ? 'text-good' : 'text-warn'}`}>{fb.kind === 'good' ? fb.text : 'Not yet. Here’s a clue:'}</p>
             {fb.kind === 'bad' && <p className="mt-1">{fb.text}</p>}
             {fb.got && (
               <div className="mt-3 flex flex-wrap items-center gap-2 text-sm text-muted">
@@ -235,7 +235,7 @@ function Solution({ ex }) {
   const e = explain(ex.input, ex.from, ex.to)
   return (
     <div className="anim-rise flex flex-col gap-4">
-      <p className="font-semibold">
+      <p className="font-medium">
         Solution: <N value={ex.input} base={ex.from} /> = <N value={ex.answer} base={ex.to} />
       </p>
       <StepVisual ex={e} reveal={e.steps.at(-1).reveal} />
@@ -277,8 +277,8 @@ function Summary({ lesson, log, onRestart }) {
           {celebrate ? <PartyPopper size={30} /> : <Trophy size={30} />}
         </span>
         <div>
-          {celebrate && <p className="text-good font-semibold">{lesson ? 'Lesson complete' : 'Review mastered'}</p>}
-          <p className="text-3xl font-semibold">{correct}/10 correct</p>
+          {celebrate && <p className="text-good font-medium">{lesson ? 'Lesson complete' : 'Review mastered'}</p>}
+          <p className="text-3xl font-medium">{correct}/10 correct</p>
           <p className="text-muted">
             {points} points, {attempts} attempts
           </p>

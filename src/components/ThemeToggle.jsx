@@ -47,11 +47,11 @@ export default function ThemeToggle() {
       {/* sun and moon swap with a spin */}
       <Sun
         size={14}
-        className={`absolute top-1/2 left-2 -mt-[7px] text-paper transition-all duration-500 ${dark ? 'translate-x-6 rotate-180 scale-0 opacity-0' : ''}`}
+        className={`absolute top-1/2 left-2 -mt-[7px] text-paper transition-[transform,opacity] duration-500 ${dark ? 'translate-x-6 rotate-180 scale-0 opacity-0' : ''}`}
       />
       <Moon
         size={14}
-        className={`absolute top-1/2 left-2 -mt-[7px] text-paper transition-all duration-500 ${dark ? 'translate-x-6' : '-rotate-90 scale-0 opacity-0'}`}
+        className={`absolute top-1/2 left-2 -mt-[7px] text-paper transition-[transform,opacity] duration-500 ${dark ? 'translate-x-6' : '-rotate-90 scale-0 opacity-0'}`}
       />
     </button>
   )

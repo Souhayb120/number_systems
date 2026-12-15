@@ -25,11 +25,11 @@ export default function CheatSheet() {
       >
         <div className="flex flex-col gap-7 p-6">
           <div className="flex items-center justify-between">
-            <h2 id="cheat-title" className="text-xl font-semibold">
+            <h2 id="cheat-title" className="text-xl font-medium">
               Cheat sheet
             </h2>
             <button onClick={() => ref.current.close()} aria-label="Close cheat sheet" className="rounded-full p-1.5 hover:bg-card" autoFocus>
-              <X size={20} />
+              <X size={18} />
             </button>
           </div>
 
@@ -78,7 +78,7 @@ export default function CheatSheet() {
                 {Array.from({ length: 16 }, (_, v) => (
                   <tr key={v} className="border-t border-line">
                     <td className="py-1">{v}</td>
-                    <td className="text-hex font-semibold">{DIGITS[v]}</td>
+                    <td className="text-hex font-medium">{DIGITS[v]}</td>
                     <td className="text-bin">{v.toString(2).padStart(4, '0')}</td>
                     <td className="text-muted">{v < 8 ? `${v} = ${v.toString(2).padStart(3, '0')}` : ''}</td>
                   </tr>
