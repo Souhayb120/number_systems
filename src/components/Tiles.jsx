@@ -12,7 +12,7 @@ const SIZES = {
 }
 
 /** A number drawn as digit tiles in its base's colour, e.g. 1101₂. */
-export function Tiles({ value, base, size = 'md', dim = 0, label = true, pop = false }) {
+export function Tiles({ value, base, size = 'md', dim = 0, label = true, pop = false, marks }) {
   return (
     <span className="inline-flex items-end gap-1" style={tone(base)} aria-label={`${value} in base ${base}`}>
       {String(value)
@@ -22,7 +22,11 @@ export function Tiles({ value, base, size = 'md', dim = 0, label = true, pop = f
             key={i + d}
             aria-hidden
             className={`${SIZES[size]} ${pop ? 'anim-pop' : ''} inline-flex items-center justify-center font-mono font-semibold ${
-              i < dim ? 'bg-paper text-muted/60 border border-dashed border-line' : 'bg-(--cs) text-(--c) border border-(--c)/25'
+              marks?.[i]
+                ? 'bg-warn-soft text-warn border-2 border-warn'
+                : i < dim
+                  ? 'bg-paper text-muted/60 border border-dashed border-line'
+                  : 'bg-(--cs) text-(--c) border border-(--c)/25'
             }`}
             style={pop ? { animationDelay: `${i * 40}ms` } : undefined}
           >

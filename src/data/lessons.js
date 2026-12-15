@@ -126,6 +126,40 @@ const WHY = {
   '16-8': 'To move a hex value into a system that expects octal.',
 }
 
+const nm = (b) => SYSTEMS[b].name.toLowerCase()
+
+// One multiple-choice question at the end of "Learn the idea", checking the key idea of the method.
+export const CHECKS = {
+  positional: (from) => ({
+    q: `In base ${from}, how much is the second place from the right worth?`,
+    options: [String(from), String(from * from), '10'],
+    answer: 0,
+    why: `Places go 1, ${from}, ${from * from}, … from the right, so the second place is worth ${from}.`,
+  }),
+  division: (_, to) => ({
+    q: `You divide by ${to} again and again. Which remainder becomes the leftmost digit of the answer?`,
+    options: ['The first remainder', 'The last remainder'],
+    answer: 1,
+    why: 'The first remainder is the ones place. The last one is the biggest place, so it goes on the left.',
+  }),
+  group: (_, to) => ({
+    q: `How many bits make exactly one ${nm(to)} digit?`,
+    options: ['2', '3', '4'],
+    answer: to === 8 ? 1 : 2,
+    why: `${to === 8 ? '3 bits count 0–7' : '4 bits count 0–15'}, exactly the digits of ${nm(to)}.`,
+  }),
+  expand: (from) =>
+    from === 8
+      ? { q: 'The octal digit 5 written as bits is:', options: ['101', '0101', '11'], answer: 0, why: 'Each octal digit becomes exactly 3 bits: 5 = 4 + 1 = 101.' }
+      : { q: 'The hex digit A written as bits is:', options: ['101', '1010', '01010'], answer: 1, why: 'A = 10 = 8 + 2, and each hex digit becomes exactly 4 bits: 1010.' },
+  bridge: () => ({
+    q: 'Which system do we pass through on the way?',
+    options: ['Decimal', 'Binary'],
+    answer: 1,
+    why: 'Octal and hex digits are both whole groups of bits, so binary connects them without any arithmetic.',
+  }),
+}
+
 // Unique lessons, grouped by the system you start from (no duplicates).
 const DEFS = [
   [2, 10, 1, [1101, 101101, 11111111]],

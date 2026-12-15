@@ -75,3 +75,25 @@ for (const l of LESSONS)
 console.log(`All ${checks} checks passed.`)
 // summary() runs for every method
 for (const l of LESSONS) assert.ok(summary({ input: l.examples[0], from: l.from, to: l.to }).length > 3)
+
+// 7. Scoring and mixed review.
+import { scoreFor, makeReview } from '../data/exercises.js'
+ok(scoreFor({ tries: 1, hinted: false }), 10)
+ok(scoreFor({ tries: 1, hinted: true }), 7)
+ok(scoreFor({ tries: 2, hinted: false, shown: 1 }), 7)
+ok(scoreFor({ tries: 9, hinted: true, shown: 5 }), 3)
+ok(scoreFor({ tries: 1, hinted: false, revealed: true }), 0)
+{
+  const three = LESSONS.slice(0, 3)
+  for (let t = 0; t < 200; t++) {
+    const r = makeReview(three, { [three[0].id]: 50 })
+    ok(r.length, 10)
+    ok(new Set(r.map((e) => e.lessonId + e.input)).size, 10)
+    for (const e of r) ok(convert(e.input, e.from, e.to), e.answer)
+  }
+  // a lesson with many mistakes shows up more often
+  let heavy = 0
+  for (let t = 0; t < 300; t++) heavy += makeReview(three, { [three[0].id]: 50 }).filter((e) => e.lessonId === three[0].id).length
+  assert.ok(heavy / 3000 > 0.5, 'review should favour weak lessons')
+}
+console.log('Scoring and review checks passed.')

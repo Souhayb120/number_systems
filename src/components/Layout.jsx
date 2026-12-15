@@ -4,6 +4,7 @@ import { Flame, Star, X } from 'lucide-react'
 import { useProgress, BADGES } from '../state/progress.jsx'
 import ThemeToggle from './ThemeToggle.jsx'
 import Logo from './Logo.jsx'
+import CheatSheet from './CheatSheet.jsx'
 
 export default function Layout() {
   const { state, toast, clearToast } = useProgress()
@@ -25,7 +26,8 @@ export default function Layout() {
             <Logo />
             Radix
           </Link>
-          <div className="flex items-center gap-4 text-sm">
+          <div className="flex items-center gap-3 sm:gap-4 text-sm">
+            <CheatSheet />
             <span className="flex items-center gap-1.5" title="Days in a row with a correct answer">
               <Flame size={18} className={state.streak.count ? 'text-oct' : 'text-muted'} />
               <span className="font-medium">{state.streak.count}</span>

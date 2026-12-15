@@ -1,7 +1,7 @@
 import { useState } from 'react'
 import { Link, NavLink, Navigate, useNavigate, useParams } from 'react-router-dom'
 import { ArrowLeft, ArrowRight, ChevronLeft, ChevronRight, CheckCircle2 } from 'lucide-react'
-import { lessonById, SYSTEMS, METHODS, LEVELS } from '../data/lessons.js'
+import { lessonById, SYSTEMS, METHODS, LEVELS, CHECKS } from '../data/lessons.js'
 import { explain, convert } from '../lib/convert.js'
 import { useProgress } from '../state/progress.jsx'
 import { Tiles, N, tone } from '../components/Tiles.jsx'
@@ -68,16 +68,15 @@ export default function Lesson() {
   )
 }
 
-function SystemCard({ base, role }) {
+function SystemColumn({ base, role }) {
   const s = SYSTEMS[base]
   return (
-    <div className="flex flex-col gap-4">
+    <div className="flex flex-col gap-3" style={tone(base)}>
       <p className="text-muted">{role}</p>
-      <h2 className="text-2xl font-semibold" style={tone(base)}>
+      <h2 className="text-2xl font-semibold">
         <span className="text-(--c)">{s.name}</span> <span className="text-muted font-normal">(base {base})</span>
       </h2>
-      <p className="text-lg leading-relaxed max-w-2xl">{s.what}</p>
-      <div className="flex flex-wrap gap-1.5" style={tone(base)} aria-label={`Digits: ${s.digits}`}>
+      <div className="flex flex-wrap gap-1.5" aria-label={`Digits: ${s.digits}`}>
         {'0123456789ABCDEF'
           .slice(0, base)
           .split('')
@@ -87,7 +86,51 @@ function SystemCard({ base, role }) {
             </span>
           ))}
       </div>
-      <p className="text-muted leading-relaxed max-w-2xl">{s.where}</p>
+      <p className="leading-relaxed">{s.what}</p>
+      <p className="text-muted leading-relaxed">{s.where}</p>
+    </div>
+  )
+}
+
+/** Card dots you can click to jump between cards. */
+export function Dots({ count, index, onPick }) {
+  return (
+    <div className="flex gap-1" role="group" aria-label="Cards">
+      {Array.from({ length: count }, (_, k) => (
+        <button key={k} onClick={() => onPick(k)} aria-label={`Card ${k + 1} of ${count}`} aria-current={k === index ? 'step' : undefined} className="p-1">
+          <span className={`block h-2 rounded-full transition-all ${k === index ? 'w-6 bg-ink' : 'w-2 bg-line hover:bg-muted'}`} />
+        </button>
+      ))}
+    </div>
+  )
+}
+
+function CheckCard({ item, onCorrect }) {
+  const [picked, setPicked] = useState(null)
+  const right = picked === item.answer
+  return (
+    <div className="flex flex-col gap-5">
+      <p className="text-muted">Quick check</p>
+      <h2 className="text-2xl font-semibold leading-snug max-w-2xl">{item.q}</h2>
+      <div className="flex flex-wrap gap-2">
+        {item.options.map((o, k) => (
+          <button
+            key={k}
+            onClick={() => {
+              setPicked(k)
+              if (k === item.answer) onCorrect()
+            }}
+            className={`rounded-xl border-2 px-5 py-3 font-medium ${
+              picked === k ? (right ? 'border-good bg-good-soft text-good' : 'border-warn bg-warn-soft text-warn') : 'border-line hover:border-ink/40'
+            }`}
+          >
+            {o}
+          </button>
+        ))}
+      </div>
+      {picked != null && (
+        <p className={`anim-rise text-lg ${right ? 'text-good' : 'text-warn'}`}>{right ? `Yes. ${item.why}` : 'Not that one. Think back to the previous card and try again.'}</p>
+      )}
     </div>
   )
 }
@@ -99,8 +142,10 @@ function Learn({ lesson }) {
   const { from, to } = lesson
   const sample = lesson.examples[0]
   const cards = [
-    <SystemCard base={from} role="You start with" />,
-    <SystemCard base={to} role="You finish with" />,
+    <div className="grid md:grid-cols-2 gap-8">
+      <SystemColumn base={from} role="You start with" />
+      <SystemColumn base={to} role="You finish with" />
+    </div>,
     <div className="flex flex-col gap-5">
       <p className="text-muted">Why learn this?</p>
       <p className="text-xl leading-relaxed max-w-2xl">{lesson.why}</p>
@@ -123,12 +168,10 @@ function Learn({ lesson }) {
         {c.visual === 'division' && <MiniDivision to={to} />}
       </div>
     )),
+    <CheckCard item={CHECKS[lesson.method](from, to)} onCorrect={() => dispatch({ type: 'intro', id: lesson.id })} />,
   ]
   const last = i === cards.length - 1
-  const go = (n) => {
-    setI(n)
-    if (n === cards.length - 1) dispatch({ type: 'intro', id: lesson.id })
-  }
+  const go = setI
 
   return (
     <div className="flex flex-col gap-4">
@@ -139,11 +182,7 @@ function Learn({ lesson }) {
         <Button variant="ghost" disabled={i === 0} onClick={() => go(i - 1)}>
           <ChevronLeft size={18} /> Back
         </Button>
-        <div className="flex gap-1.5" aria-label={`Card ${i + 1} of ${cards.length}`}>
-          {cards.map((_, k) => (
-            <span key={k} className={`h-2 rounded-full transition-all ${k === i ? 'w-6 bg-ink' : 'w-2 bg-line'}`} />
-          ))}
-        </div>
+        <Dots count={cards.length} index={i} onPick={go} />
         {last ? (
           <Button onClick={() => nav(`/lesson/${lesson.id}/examples`)}>
             Try an example <ChevronRight size={18} />

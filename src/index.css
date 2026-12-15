@@ -1,7 +1,10 @@
 @import "tailwindcss";
 
+/* `dark:` follows the .dark class set by ThemeToggle, not the OS media query. */
+@custom-variant dark (&:where(.dark, .dark *));
+
 @theme {
-  --font-sans: "Lexend", ui-sans-serif, system-ui, sans-serif;
+  --font-sans: "Lexend Variable", "Lexend", ui-sans-serif, system-ui, sans-serif;
   --font-mono: "IBM Plex Mono", ui-monospace, monospace;
   --color-paper: #f2f5f9;
   --color-card: #ffffff;
@@ -56,4 +59,11 @@ body { font-family: var(--font-sans); -webkit-font-smoothing: antialiased; }
 @keyframes rise { from { transform: translateY(6px); opacity: 0 } to { transform: none; opacity: 1 } }
 .anim-pop { animation: pop .28s cubic-bezier(.3,1.5,.6,1) both }
 .anim-rise { animation: rise .25s ease-out both }
-@media (prefers-reduced-motion: reduce) { .anim-pop, .anim-rise { animation: none } }
+@keyframes burst { from { transform: scale(1); opacity: .9 } to { transform: scale(1.9); opacity: 0 } }
+@keyframes drawer { from { transform: translateX(100%) } to { transform: none } }
+@keyframes roll { from { transform: translateY(-60%); opacity: 0 } to { transform: none; opacity: 1 } }
+.anim-burst { animation: burst .7s ease-out .15s both }
+.anim-drawer { animation: drawer .3s cubic-bezier(.2,.9,.3,1) both }
+.anim-roll { animation: roll .3s cubic-bezier(.3,1.4,.6,1) both }
+dialog::backdrop { background: rgb(10 14 24 / .45); }
+@media (prefers-reduced-motion: reduce) { .anim-pop, .anim-rise, .anim-burst, .anim-drawer, .anim-roll { animation: none } }

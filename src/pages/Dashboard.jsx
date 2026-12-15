@@ -1,6 +1,7 @@
 import { useState } from 'react'
 import { Link } from 'react-router-dom'
-import { ArrowRight, CheckCircle2, Minus, Plus, RotateCcw, ChevronRight } from 'lucide-react'
+import { ArrowRight, CheckCircle2, Minus, Plus, RotateCcw, ChevronRight, Gauge, Shuffle, Lock } from 'lucide-react'
+import { REVIEW_UNLOCK } from './Review.jsx'
 import { LESSONS, SYSTEMS, LEVELS, METHODS, ORDER, lessonById } from '../data/lessons.js'
 import { fromDecimal } from '../lib/convert.js'
 import { useProgress, BADGES, lessonStatus } from '../state/progress.jsx'
@@ -12,6 +13,7 @@ export default function Dashboard() {
   const doneCount = LESSONS.filter((l) => state.lessons[l.id]?.completed).length
   const nextId = ORDER.find((id) => !state.lessons[id]?.completed)
   const next = nextId && lessonById(nextId)
+  // Brand-new learners start with Lesson 0.
   const fresh = state.done === 0 && !Object.keys(state.lessons).length
 
   return (
@@ -20,25 +22,7 @@ export default function Dashboard() {
 
       {/* What next + overall progress */}
       <section className="grid md:grid-cols-[1.3fr_1fr] gap-4">
-        {next ? (
-          <Link to={`/lesson/${next.id}`} className="group rounded-2xl bg-ink text-paper p-6 flex flex-col gap-4 hover:bg-ink/90">
-            <p className="text-paper/70">{fresh ? 'Start here' : 'Up next for you'}</p>
-            <p className="text-2xl font-semibold">
-              {SYSTEMS[next.from].name} → {SYSTEMS[next.to].name}
-            </p>
-            <p className="text-paper/70">
-              {METHODS[next.method].name}. {lessonStatus(state.lessons[next.id]) === 'started' ? 'Pick up where you left off.' : 'About 10 minutes.'}
-            </p>
-            <span className="mt-auto inline-flex items-center gap-1.5 font-medium">
-              {lessonStatus(state.lessons[next.id]) === 'started' ? 'Continue lesson' : 'Start lesson'} <ArrowRight size={18} className="transition-transform group-hover:translate-x-1" />
-            </span>
-          </Link>
-        ) : (
-          <div className="rounded-2xl bg-ink text-paper p-6 flex flex-col gap-2">
-            <p className="text-2xl font-semibold">Every lesson complete.</p>
-            <p className="text-paper/70">Replay any practice round to beat your best score.</p>
-          </div>
-        )}
+        <UpNext state={state} next={next} fresh={fresh} />
 
         <div className="rounded-2xl bg-card border border-line p-6 flex flex-col gap-4">
           <div className="flex items-baseline justify-between">
@@ -59,6 +43,30 @@ export default function Dashboard() {
       {/* Lessons, grouped by the system you start from */}
       <section className="flex flex-col gap-8">
         <h2 className="text-2xl font-semibold">Lessons</h2>
+        <div className="grid sm:grid-cols-2 gap-3">
+          <ExtraCard
+            to="/basics"
+            icon={Gauge}
+            title="How numbers work"
+            text="Lesson 0. Place value and counting in any base. Start here if “base” is new to you."
+            status={state.basics ? 'Completed' : 'About 5 minutes'}
+            done={state.basics}
+          />
+          <ExtraCard
+            to="/review"
+            icon={Shuffle}
+            title="Mixed review"
+            text="Exercises from your completed lessons, focused on the ones you find tricky."
+            status={
+              doneCount >= REVIEW_UNLOCK
+                ? state.review.best != null
+                  ? `Best ${state.review.best}/10`
+                  : 'Unlocked'
+                : `Unlocks after ${REVIEW_UNLOCK} lessons (${doneCount}/${REVIEW_UNLOCK})`
+            }
+            locked={doneCount < REVIEW_UNLOCK}
+          />
+        </div>
         {[2, 10, 8, 16].map((base) => (
           <div key={base} className="flex flex-col gap-3">
             <h3 className="font-medium flex items-center gap-2" style={tone(base)}>
@@ -185,6 +193,11 @@ function LessonCard({ lesson, p, isNext }) {
         </p>
         <p className="text-sm text-muted">{METHODS[lesson.method].name}</p>
       </div>
+      <div className="flex gap-1" aria-label="Learn, examples, practice">
+        {[p?.intro, p?.examples?.length === 3, p?.completed].map((ok, k) => (
+          <span key={k} className={`h-1.5 flex-1 rounded-full ${ok ? 'bg-good' : 'bg-line'}`} />
+        ))}
+      </div>
       <div className="flex items-center justify-between text-sm mt-auto">
         <span className="flex items-center gap-1.5 text-muted" title={LEVELS[lesson.level]}>
           {[1, 2, 3].map((d) => (
@@ -212,5 +225,66 @@ function ResetButton({ onReset }) {
       </Button>
       {armed && <span className="text-warn">This can’t be undone.</span>}
     </div>
+  )
+}
+
+// Inverted in light mode for emphasis; in dark mode a bright slab would glare, so it becomes a tinted card.
+const UP_NEXT = 'group rounded-2xl p-6 flex flex-col gap-4 bg-ink text-paper hover:bg-ink/90 dark:bg-bin-soft dark:text-ink dark:border dark:border-bin/40 dark:hover:bg-bin-soft/80'
+const SOFT = 'text-paper/70 dark:text-muted'
+
+function UpNext({ state, next, fresh }) {
+  if (!state.basics && fresh)
+    return (
+      <Link to="/basics" className={UP_NEXT}>
+        <p className={SOFT}>Start here</p>
+        <p className="text-2xl font-semibold">How numbers work</p>
+        <p className={SOFT}>Lesson 0. What a base is, in 5 minutes.</p>
+        <span className="mt-auto inline-flex items-center gap-1.5 font-medium">
+          Start <ArrowRight size={18} className="transition-transform group-hover:translate-x-1" />
+        </span>
+      </Link>
+    )
+  if (!next)
+    return (
+      <Link to="/review" className={UP_NEXT}>
+        <p className="text-2xl font-semibold">Every lesson complete.</p>
+        <p className={SOFT}>Keep it fresh with a mixed review round.</p>
+        <span className="mt-auto inline-flex items-center gap-1.5 font-medium">
+          Start a review <ArrowRight size={18} />
+        </span>
+      </Link>
+    )
+  const started = lessonStatus(state.lessons[next.id]) === 'started'
+  return (
+    <Link to={`/lesson/${next.id}`} className={UP_NEXT}>
+      <p className={SOFT}>Up next for you</p>
+      <p className="text-2xl font-semibold">
+        {SYSTEMS[next.from].name} → {SYSTEMS[next.to].name}
+      </p>
+      <p className={SOFT}>
+        {METHODS[next.method].name}. {started ? 'Pick up where you left off.' : 'About 10 minutes.'}
+      </p>
+      <span className="mt-auto inline-flex items-center gap-1.5 font-medium">
+        {started ? 'Continue lesson' : 'Start lesson'} <ArrowRight size={18} className="transition-transform group-hover:translate-x-1" />
+      </span>
+    </Link>
+  )
+}
+
+function ExtraCard({ to, icon: Icon, title, text, status, done, locked }) {
+  return (
+    <Link to={to} className="rounded-2xl bg-card border border-line p-4 flex gap-4 hover:border-ink/40">
+      <span className={`size-11 shrink-0 rounded-xl grid place-items-center ${locked ? 'bg-line/60 text-muted' : 'bg-bin-soft text-bin'}`}>
+        {locked ? <Lock size={20} /> : <Icon size={22} />}
+      </span>
+      <div className="flex flex-col gap-1">
+        <p className="font-semibold">{title}</p>
+        <p className="text-sm text-muted leading-snug">{text}</p>
+        <p className={`text-sm flex items-center gap-1 ${done ? 'text-good' : 'text-muted'}`}>
+          {done && <CheckCircle2 size={15} />}
+          {status}
+        </p>
+      </div>
+    </Link>
   )
 }
