@@ -1,0 +1,33 @@
+@import "tailwindcss";
+
+@theme {
+  --font-sans: "Lexend", ui-sans-serif, system-ui, sans-serif;
+  --font-mono: "IBM Plex Mono", ui-monospace, monospace;
+  --color-paper: #f2f5f9;
+  --color-card: #ffffff;
+  --color-ink: #1a2133;
+  --color-muted: #5a6478;
+  --color-line: #d9e0ea;
+  --color-good: #12805c;
+  --color-good-soft: #e3f4ec;
+  --color-warn: #a4560b;
+  --color-warn-soft: #fdf0e1;
+  --color-bin: #2f5be6;
+  --color-bin-soft: #e7edfd;
+  --color-dec: #12805c;
+  --color-dec-soft: #e3f4ec;
+  --color-oct: #b36f00;
+  --color-oct-soft: #fbf0dc;
+  --color-hex: #7a45d6;
+  --color-hex-soft: #efe8fb;
+}
+
+html { background: var(--color-paper); color: var(--color-ink); }
+body { font-family: var(--font-sans); -webkit-font-smoothing: antialiased; }
+:focus-visible { outline: 3px solid var(--color-bin); outline-offset: 2px; border-radius: 6px; }
+
+@keyframes pop { from { transform: scale(.6); opacity: 0 } to { transform: none; opacity: 1 } }
+@keyframes rise { from { transform: translateY(6px); opacity: 0 } to { transform: none; opacity: 1 } }
+.anim-pop { animation: pop .28s cubic-bezier(.3,1.5,.6,1) both }
+.anim-rise { animation: rise .25s ease-out both }
+@media (prefers-reduced-motion: reduce) { .anim-pop, .anim-rise { animation: none } }
